@@ -33,6 +33,11 @@ import frc.robot.subsystems.vision.VisionIOPhotonVision;
 import frc.robot.subsystems.vision.VisionIOPhotonVisionSim;
 import frc.robot.util.FuelSim;
 import lombok.Getter;
+import frc.robot.subsystems.intake.Intake;
+import frc.robot.subsystems.intake.IntakeIO;
+import frc.robot.commands.intake.IntakeCommand;
+import frc.robot.commands.intake.OpenIntake;
+import frc.robot.commands.intake.CloseIntake;
 
 /**
  * This class is where the bulk of the robot should be declared. Since
@@ -51,7 +56,8 @@ public class RobotContainer {
         @Getter
         public static Vision vision;
    
-       
+        @Getter
+        private final Intake intake = new Intake(new IntakeIO());
        
     
         @Getter
@@ -164,7 +170,15 @@ public class RobotContainer {
 
                 // Lock to 0° when A button is held
                 
+                // Intake commands
+                controller.rightBumper()
+                        .whileTrue(new IntakeCommand(intake));
 
+                controller.x()
+                        .onTrue(new OpenIntake(intake));
+
+                controller.b()
+                        .onTrue(new CloseIntake(intake));
 
 
         }

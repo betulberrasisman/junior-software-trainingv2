@@ -32,7 +32,32 @@ public final class Constants {
         public static final Distance kLedSpacing = Meters.of(0.02);
     }
 
-    
+    public static class IntakeConstants {
+
+        public static final int rollerMotorID = 0;
+        public static final int openerMotorID = 3;
+        public static final int secondOpenerMotorID = 7;
+
+        public static final double intakeOpenPosition = 85;
+        public static final double intakeClosedPosition = -34;
+
+        public static final double intakingVoltage = -7.0;
+
+        public static double openerGearRatio = (112.0 / 14.0) * (23.0 / 13.0);
+
+        public static final double openerKp = 0.002;
+    public static final double openerKi = 0.0;
+    public static final double openerKd = 0.0;
+
+    public static final double openerMaxOutput = 0.15;
+
+    // Roller PID - initial values
+    public static final double rollerKp = 0.0001;
+    public static final double rollerKi = 0.0;
+    public static final double rollerKd = 0.0;
+
+    }
+
     public static enum Mode {
         /** Running on a real robot. */
         REAL,
