@@ -38,6 +38,7 @@ import frc.robot.subsystems.intake.IntakeIO;
 import frc.robot.commands.intake.IntakeCommand;
 import frc.robot.commands.intake.OpenIntake;
 import frc.robot.commands.intake.CloseIntake;
+import frc.robot.subsystems.index.Index;
 
 /**
  * This class is where the bulk of the robot should be declared. Since
@@ -58,8 +59,10 @@ public class RobotContainer {
    
         @Getter
         private final Intake intake = new Intake(new IntakeIO());
-       
-    
+        
+        @Getter
+        private final Index index = new Index();
+
         @Getter
         public static Superstructure superstructure;
 

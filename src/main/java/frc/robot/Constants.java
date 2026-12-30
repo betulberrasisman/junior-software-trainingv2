@@ -46,16 +46,69 @@ public final class Constants {
         public static double openerGearRatio = (112.0 / 14.0) * (23.0 / 13.0);
 
         public static final double openerKp = 0.002;
-    public static final double openerKi = 0.0;
-    public static final double openerKd = 0.0;
+        public static final double openerKi = 0.0;
+        public static final double openerKd = 0.0;
 
-    public static final double openerMaxOutput = 0.15;
+        public static final double openerMaxOutput = 0.15;
 
-    // Roller PID - initial values
-    public static final double rollerKp = 0.0001;
-    public static final double rollerKi = 0.0;
-    public static final double rollerKd = 0.0;
+        // Roller PID - initial values
+        public static final double rollerKp = 0.0001;
+        public static final double rollerKi = 0.0;
+        public static final double rollerKd = 0.0;
+ 
+        public static final double Tolerance = 1.0;
+    }
 
+    public static class indexConstants {
+        public static final int indexerMotorID = 4;
+        
+        public static final double passiveVoltage = -1.0;
+        public static final double indexingVoltage = -7.2;
+        public static final double outtakingVoltage = 3.6;
+
+    }
+
+    public static class KickerConstants {
+        public static final int kickerMotorID = 8;
+        public static final double defaultKickerVoltage = -5.5;
+    }
+
+    public static class FlywheelConstants {
+        public static final int kMasterMotorId = 1;
+        public static final int kFollowerMotorId = 2;
+
+        public static final double kP = 0.0001;
+        public static final double kI = 0.0;
+        public static final double kD = 0.000001;
+
+    // RPM constants
+        public static final double PASSIVE_RPM = 500.0;
+        public static final double TESTING_RPM = 0.0;
+        public static final double RPM_TOLERANCE = 500.0;
+
+        public static final double RotPerVolt = 580;
+    }
+
+    public static class HoodConstants {
+        public static final int hoodID = 5;
+
+        public static final double kP = 0.0001;
+        public static final double kI = 0.0;
+        public static final double kD = 0.000001;
+
+        public static final double GEAR_RATIO = 27.0 * 48.0 / 15.0;
+
+        public static final double positionConversionFactorDeg =
+                                            360.0 / GEAR_RATIO;
+
+        public static final double velocityConversionFactorDegPerSec =
+        positionConversionFactorDeg / 60.0;
+
+        public static final double cruiseVelocityDegPerSec = 0.0;
+        public static final double maxAccelerationDegPerSec2 = 0.0;
+
+
+        public static final double ToleranceDeg = 1.0;
     }
 
     public static enum Mode {

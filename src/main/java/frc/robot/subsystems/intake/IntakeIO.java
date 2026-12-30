@@ -79,14 +79,14 @@ public class IntakeIO {
         double currentPosition = getOpenerPosition();
         double closedPosition = Constants.IntakeConstants.intakeClosedPosition;
 
-        return Math.abs(currentPosition - closedPosition) <= 1.0;
+        return Math.abs(currentPosition - closedPosition) <= Constants.IntakeConstants.Tolerance;
     }
 
     public boolean isIntakeOpen() {
         double currentPosition = getOpenerPosition();
         double openPosition = Constants.IntakeConstants.intakeOpenPosition;
 
-        return Math.abs(currentPosition - openPosition) <= 1.0;
+        return Math.abs(currentPosition - openPosition) <= Constants.IntakeConstants.Tolerance;
     }
 
     public void config() {
